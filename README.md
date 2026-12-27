@@ -19,3 +19,13 @@ python3 scripts/build_assets.py <季度資料夾> assets
 ```
 
 本工具僅供試算參考，不構成投資建議。
+
+## 網站子頁面
+
+專欄、使用手冊、法律聲明、資料來源頁，以及 `sitemap.xml`、`robots.txt`、`CNAME`，都由 `scripts/build_pages.py` 產生。修改內容請改這支程式，再執行：
+
+```bash
+python3 scripts/build_pages.py .
+```
+
+網址：https://housing.kimrich.com/ （GitHub Pages 自訂網域）

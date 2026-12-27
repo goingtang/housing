@@ -1,0 +1,43 @@
+name: 更新實價登錄資料
+
+on:
+  schedule:
+    # 每月 2、12、22 日臺北時間 10:00（UTC 02:00），官方 1、11、21 日公布資料後隔天檢查
+    - cron: '0 2 2,12,22 * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '季別不變也重新下載重建（官方更正資料時用）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 檢查新季度並重建資料
+        id: build
+        run: python3 -I scripts/update_data.py ${{ inputs.force && '--force' || '' }}
+      - name: 開 PR 給站長審核
+        if: steps.build.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: data-update
+          delete-branch: true
+          commit-message: 更新實價登錄資料（${{ steps.build.outputs.seasons }}）
+          title: 更新實價登錄資料（${{ steps.build.outputs.seasons }}）
+          body: |
+            自動更新：內政部實價登錄季度批次檔 ${{ steps.build.outputs.seasons }}。
+
+            合併前請檢查：
+            - `assets/meta.json` 的筆數是否合理
+            - 主頁「資料方法」與「資料來源與更新時間」頁的季別、期間
+            - 抽查幾個行政區的逐筆查詢

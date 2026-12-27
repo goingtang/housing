@@ -1,0 +1,14 @@
+{
+ "prev": "115S2",
+ "cur": "115S3",
+ "built": "2026-12-27",
+ "records": 91727,
+ "sale_cur": 47377,
+ "sale_cur_special": 3576,
+ "sale_cur_kept": 43801,
+ "rent_cur": 30955,
+ "presale_projects": 1500,
+ "presale_rows": 15628,
+ "presale_cancel": 90,
+ "districts": 158
+}

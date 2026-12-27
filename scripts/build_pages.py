@@ -115,10 +115,82 @@ page('articles/housing-tool-intro/index.html',ART_TITLE,ART_DESC,article_body.re
              'inLanguage':'zh-Hant','image':URL+'assets/og.png','mainEntityOfPage':URL+'articles/housing-tool-intro/',
              'publisher':{'@type':'Organization','name':SITE}})
 
+# ---------------- 專欄：六都房貸負擔率 115Q2 ----------------
+A2_SLUG='six-city-mortgage-burden-115q2'
+A2_TITLE='六都房貸負擔率：臺北市每賺 100 元，66.5 元要繳房貸'
+A2_DESC='內政部 115 年第 2 季房價負擔能力統計：全國房貸負擔率 42.37%，臺北市 66.50%、臺中市 51.14%。看懂兩個指標、本季上升原因與十年變化。'
+A2_DATE='2026 年 12 月 27 日'
+A2_ISO='2026-12-27'
+a2_body=f'''<p class="meta">專欄・{A2_DATE}</p>
+<h1>{A2_TITLE}</h1>
+<p class="meta">資料：內政部 115 年第 2 季「房價負擔能力統計」（內政部不動產資訊平台，2026/12/27 下載）</p>
+<p class="lede">內政部 115 年第 2 季房價負擔能力統計出爐。全國房貸負擔率為 42.37%，較上季上升 0.91 個百分點，較去年同季下降 0.75 個百分點；房價所得比為 9.69 倍。</p>
+
+<h2>先看懂兩個數字</h2>
+<ul>
+<li><b>房貸負擔率</b>：一個中位數所得的家庭，買一間中位數價格的房子，每月房貸占可支配所得的比例。官方統一假設貸款七成、20 年本利均攤。</li>
+<li><b>房價所得比</b>：中位數房價等於幾年的家庭可支配所得，也就是「不吃不喝幾年才買得起」。</li>
+</ul>
+
+<h2>六都排名</h2>
+<table>
+<thead><tr><th>城市</th><th>房貸負擔率</th><th>房價所得比</th></tr></thead>
+<tbody>
+<tr><td>臺北市</td><td>66.50%</td><td>15.20 倍</td></tr>
+<tr><td>新北市</td><td>55.81%</td><td>12.76 倍</td></tr>
+<tr><td>臺中市</td><td>51.14%</td><td>11.69 倍</td></tr>
+<tr><td>高雄市</td><td>41.66%</td><td>9.52 倍</td></tr>
+<tr><td>臺南市</td><td>38.38%</td><td>8.78 倍</td></tr>
+<tr><td>桃園市</td><td>37.96%</td><td>8.68 倍</td></tr>
+</tbody>
+</table>
+<p>換成生活的說法：臺北市家庭每賺 100 元，有 66.5 元要拿去繳房貸，剩下 33.5 元過日子。臺中市也已經跨過一半。</p>
+
+<h2>本季為什麼上升？</h2>
+<p>官方報告拆出三個因素：</p>
+<ul>
+<li>全國中位數住宅價格由 966 萬元升至 1,000 萬元，漲幅 3.52%，讓負擔率上升。</li>
+<li>家戶可支配所得由 101.97 萬元增至 103.22 萬元，成長 1.22%，讓負擔率下降。</li>
+<li>五大銀行新承做房貸平均利率小幅降至 2.309%，也讓負擔率下降。</li>
+</ul>
+<p>所得和利率都往有利的方向走，但房價漲得比所得快，結果負擔率仍然上升。</p>
+
+<h2>拉長看：十年來哪裡變最多？</h2>
+<p>和 105 年第 3 季相比（以官方數值相減）：</p>
+<ul>
+<li>臺中市：38.79% → 51.14%，增加 12.35 個百分點，六都最多</li>
+<li>臺南市：30.64% → 38.38%，增加 7.74 個百分點</li>
+<li>高雄市：35.48% → 41.66%，增加 6.18 個百分點</li>
+<li>新北市增加 3.48、桃園市增加 2.96、臺北市增加 2.79 個百分點</li>
+</ul>
+<p>臺北的負擔一直最重，但十年來變化最大的是中南部。另外，全國近年高點是 113 年第 3 季的 46.80%，目前比高點低 4.43 個百分點。</p>
+
+<h2>解讀時要注意三件事</h2>
+<ol>
+<li><b>這是中位數</b>，不代表每個家庭。所得、房價、地段不同，負擔差很多。</li>
+<li><b>官方假設和實際貸款條件不同。</b>內政部住宅統計顯示，115 年第 1 季全國新增房貸平均成數為 6 成、期數 322 個月，和負擔率假設的七成、20 年不一樣，不宜直接套用到自己身上。</li>
+<li><b>澎湖縣、金門縣</b>當季實價登錄樣本少於 100 筆，官方特別註記，參考時要保守。</li>
+</ol>
+<p>想用自己的房價、頭期和收入試算，可以到「房貸條件」頁看六都官方負擔能力與走勢，再帶入房貸試算。</p>
+<p><a class="cta" href="../../#loan-stats">看六都房貸條件與負擔能力</a>　<a href="../../#loan">直接試算月付</a></p>
+
+<h2>資料來源</h2>
+<ul>
+<li>內政部不動產資訊平台「房價負擔能力統計」115 年第 2 季（E1050）。</li>
+<li>內政部住宅統計「本季新增購置住宅貸款平均貸款成數、期數」115 年第 1 季（E3030）。</li>
+</ul>
+<p>完整清單請見<a href="../../sources/">資料來源與更新時間</a>。</p>
+<p class="note"><b>本文不構成投資建議。</b>文中數字為官方統計的中位數與平均值，實際貸款條件以銀行審核為準。</p>'''
+page(f'articles/{A2_SLUG}/index.html',A2_TITLE,A2_DESC,a2_body,ogtype='article',
+     jsonld={'@context':'https://schema.org','@type':'Article','headline':A2_TITLE,'description':A2_DESC,'datePublished':A2_ISO,
+             'inLanguage':'zh-Hant','image':URL+'assets/og.png','mainEntityOfPage':URL+f'articles/{A2_SLUG}/',
+             'publisher':{'@type':'Organization','name':SITE}})
+
 # ---------------- 專欄列表 ----------------
 page('articles/index.html','專欄','房貸、租屋與買房決策的專欄文章。',f'''<h1>專欄</h1>
 <p class="lede">把試算與實價資料背後的觀念講清楚。每篇文章都標註資料來源與日期。</p>
 <ul class="posts">
+<li><a href="{A2_SLUG}/"><span>{A2_DATE}・市場數據</span><b>{A2_TITLE}</b><p>{A2_DESC}</p></a></li>
 <li><a href="housing-tool-intro/"><span>{ART_DATE}・工具介紹</span><b>{ART_TITLE}</b><p>{ART_DESC}</p></a></li>
 </ul>''')
 

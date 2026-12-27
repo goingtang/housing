@@ -8,6 +8,8 @@
 
 「社區／門牌逐筆查詢」「低估掃描」讀取 `assets/records/*.json`，「預售建案查詢」讀取 `assets/presale/*.json`，主頁內的行政區統計為 `index.html` 的 `var LVR=`。三者都由 `scripts/build_assets.py` 從內政部不動產成交案件實際資訊（政府資料開放授權條款第 1 版）最新兩季季度批次檔產生，篩選規則一致。季別、筆數與整理日期記在 `assets/meta.json`。
 
+「同門牌長期走勢」讀取 `assets/history/*.json`，由 `scripts/build_history.py` 從最近 20 季季度檔產生（缺的季別加 `--download` 自動下載）。
+
 ### 自動更新
 
 `.github/workflows/update-data.yml` 每月 2、12、22 日執行 `scripts/update_data.py`：

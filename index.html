@@ -48,6 +48,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal2);outline-o
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.stats4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .stat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px}
 .stat small{color:var(--mut);display:block;font-size:12px;font-weight:700}.stat b{font-size:19px;line-height:1.3}
+.hist-wrap{margin:16px 0 4px;padding-top:14px;border-top:1px solid var(--line)}.hist-wrap h4{margin:0 0 6px}
+.hist-wrap svg{display:block;width:100%;height:auto;max-width:720px;overflow:visible}.hist-wrap svg text{font-size:11px;fill:var(--mut)}.hist-wrap .hist-unit{font-weight:700}
+.hist-grid{stroke:var(--line);stroke-width:1}.hist-line{fill:none;stroke:var(--teal);stroke-width:2;stroke-linejoin:round}
+.hist-dot{fill:var(--teal);stroke:var(--card);stroke-width:2}.hist-few{fill:var(--card);stroke:var(--teal);stroke-width:2}.hist-hit{fill:transparent}.hist-pt:hover .hist-dot,.hist-pt:hover .hist-few{stroke-width:3}
+.hist-msg{font-size:13px;color:var(--mut);margin:6px 0}.hist-table summary{cursor:pointer;font-size:13px;font-weight:700}.hist-table table{border-collapse:collapse;font-size:13px;margin-top:6px}.hist-table td,.hist-table th{padding:3px 12px 3px 0;text-align:left;border-bottom:1px solid var(--line)}
 .pp-chart{margin-top:16px;overflow-x:auto}.pp-chart svg{display:block;width:100%;height:auto;min-width:520px}
 .pp-chart text{font-size:11px;fill:var(--mut)}.pp-chart .lab{fill:var(--ink);font-weight:700}
 .note{background:var(--amberbg);border-radius:14px;padding:14px 16px;font-size:14px;margin-top:16px}
@@ -968,7 +973,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--red);b
 <details class="fold"><summary>資料口徑、限制與來源</summary><div class="method">
 <article><h4>怎麼讀單價與坪數</h4><p>單價採官方「單價元平方公尺」換算萬元／坪；建物面積為移轉面積、含公設，與室內坪數不同。含車位案件若車位價格與面積可拆分，官方單價多已排除車位，但總價仍含車位；未拆分者可能仍受車位影響。</p></article>
 <article><h4>警示字樣不是定性</h4><p>備註提及凶宅、海砂、輻射、火災、非自然身故、瑕疵物件等字樣時會標示並節錄原文。很多只是「除凶宅、海砂、輻射外不負瑕疵擔保」的除外條款，不代表該屋就是凶宅或海砂屋，務必讀完節錄並向屋主、仲介與主管機關查證。</p></article>
-<article><h4>同門牌／同路段限制</h4><p>同門牌取地址到「號」為止，可能涵蓋同棟不同戶、店面或不同產權；同路段依路街與段別歸組，型態、屋齡、坪數與車位可能差很多。彙總中位數與 115S3 行政區 p50 的期間和篩選口徑不同，只作位置對照。</p></article>
+<article><h4>同門牌／同路段限制</h4><p>同門牌取地址到「號」為止，可能涵蓋同棟不同戶、店面或不同產權；同路段依路街與段別歸組，型態、屋齡、坪數與車位可能差很多。彙總中位數與 115S3 行政區 p50 的期間和篩選口徑不同，只作位置對照。同門牌長期走勢另用近 20 季季度檔，依登記季別彙總各季中位單價，排除備註可辨識的特殊交易，只收至少兩季有成交的門牌；各季成交的樓層與坪數組成不同，走勢不等於同一戶的漲跌。</p></article>
 <article><h4>延遲與非估價</h4><p>實價登錄申報與登記約晚 1–3 個月，最近成交查不到不代表沒有成交。逐筆與彙總都是已登錄成交統計，不是目前開價、不動產估價或房價預測，也不具估價效力。</p></article>
 </div>
 <div class="source-links">
@@ -2112,6 +2117,7 @@ function showRecordGroup(kind,key){
   '<div class="stat"><small>p25／p75</small><b>'+p25.toFixed(2)+'／'+p75.toFixed(2)+'</b></div>'+
   '<div class="stat"><small>最近交易</small><b>'+rocDate(latest[1])+'</b></div></div>'+
   '<p><strong>'+compare+'。</strong>最近一筆是 '+escapeHtml(displayAddress(latest[0]))+'，'+latest[3].toFixed(2)+' 萬／坪、總價 '+wan(latest[2])+'、'+latest[4].toFixed(2)+' 坪。這組含預售／分件登記 '+presale+' 筆、備註可辨識特殊交易 '+special+' 筆；兩季逐筆與 115S3 行政區統計的期間和篩選口徑不同。</p>'+
+  (kind==='base'?'<div class="hist-wrap" id="recHist"><p class="hist-msg">正在載入這個門牌近 5 年的成交走勢…</p></div>':'')+
   '<div class="record-actions"><button class="btn" type="button" id="recGroupOnly">只看這組逐筆</button>'+
   '<button class="btn2" type="button" id="recGroupSave">加入清單</button>'+
   '<button class="btn2" type="button" id="recGroupClose">關閉彙總</button></div></div>';
@@ -2121,7 +2127,41 @@ function showRecordGroup(kind,key){
  });
  $('recGroupSave').addEventListener('click',function(){addSaved(currentRecordGroup.text,this)});
  $('recGroupClose').addEventListener('click',function(){$('recGroup').innerHTML='';currentRecordGroup=null});
+ if(kind==='base')renderHistory(city,district,key);
  $('recGroup').scrollIntoView({behavior:'smooth',block:'start'});
+}
+/* ===== 同門牌長期走勢（assets/history，近 20 季） ===== */
+var historyCache={};
+function loadHistory(city,district){
+ var k=city+'|'+district;
+ if(!historyCache[k]){
+  var idx=LVR[city].d.findIndex(function(d){return d.d===district});
+  historyCache[k]=fetch('assets/history/'+CITY_CODES[city]+'-'+String(idx).padStart(2,'0')+'.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});
+  historyCache[k].catch(function(){delete historyCache[k]});
+ }
+ return historyCache[k];
+}
+function renderHistory(city,district,key){
+ loadHistory(city,district).then(function(h){
+  var box=$('recHist');if(!box||!currentRecordGroup||currentRecordGroup.key!==key)return;
+  var S=h.s,pts=h.b[key],first=seasonLabel(S[0]),last=seasonLabel(S[S.length-1]);
+  if(!pts){box.innerHTML='<p class="hist-msg">'+first+'–'+last+' 這 '+S.length+' 季中，這個門牌只有一季或沒有可納入的成交，畫不出走勢。</p>';return}
+  var W=Math.round(Math.max(300,Math.min(720,box.clientWidth||640))),H=W<480?200:220,L=40,R=8,T=16,B=34,step=W<480?8:4,us=pts.map(function(p){return p[2]});
+  var lo=Math.min.apply(null,us),hi=Math.max.apply(null,us),pad=Math.max((hi-lo)*.12,hi*.03);lo=Math.max(0,lo-pad);hi=hi+pad;
+  var X=function(i){return L+(W-L-R)*i/(S.length-1)},Y=function(u){return T+(H-T-B)*(1-(u-lo)/(hi-lo))};
+  var g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+escapeHtml(key)+' 各季中位單價走勢，'+first+' 至 '+last+'">';
+  for(var k=0;k<=3;k++){var gv=lo+(hi-lo)*k/3,gy=Y(gv);g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'" class="hist-grid"/><text x="'+(L-6)+'" y="'+(gy+4).toFixed(1)+'" text-anchor="end">'+gv.toFixed(0)+'</text>'}
+  S.forEach(function(c,i){var e=i===S.length-1;if((i%step===0&&S.length-1-i>=step/2)||e)g+='<text x="'+X(i).toFixed(1)+'" y="'+(H-12)+'" text-anchor="'+(i===0?'start':e?'end':'middle')+'">'+seasonLabel(c)+'</text>'});
+  g+='<polyline class="hist-line" points="'+pts.map(function(p){return X(p[0]).toFixed(1)+','+Y(p[2]).toFixed(1)}).join(' ')+'"/>';
+  pts.forEach(function(p){var x=X(p[0]).toFixed(1),y=Y(p[2]).toFixed(1),few=p[1]<3;
+   g+='<g class="hist-pt"><title>'+seasonLabel(S[p[0]])+'：中位 '+p[2].toFixed(2)+' 萬／坪，'+p[1]+' 筆'+(few?'（樣本少）':'')+'</title><circle cx="'+x+'" cy="'+y+'" r="12" class="hist-hit"/><circle cx="'+x+'" cy="'+y+'" r="4" class="'+(few?'hist-few':'hist-dot')+'"/></g>'});
+  g+='<text x="'+L+'" y="11" class="hist-unit">萬／坪</text></svg>';
+  var a=pts[0],z=pts[pts.length-1],n=pts.reduce(function(t,p){return t+p[1]},0),ch=(z[2]/a[2]-1)*100;
+  var rows=pts.map(function(p){return '<tr><td>'+seasonLabel(S[p[0]])+'</td><td>'+p[1]+'</td><td>'+p[2].toFixed(2)+'</td></tr>'}).join('');
+  box.innerHTML='<h4>近 5 年走勢（'+first+'–'+last+'）</h4>'+g+
+   '<p class="hist-msg">共 '+pts.length+' 季有成交、'+fmt(n)+' 筆。'+seasonLabel(S[a[0]])+' 中位 '+a[2].toFixed(2)+' 萬／坪（'+a[1]+' 筆），'+seasonLabel(S[z[0]])+' 中位 '+z[2].toFixed(2)+' 萬／坪（'+z[1]+' 筆），相差 '+(ch>=0?'+':'')+ch.toFixed(1)+'%。空心點為該季不到 3 筆，中位數容易受單筆影響；不同季成交的樓層、坪數與車位可能不同，走勢僅反映成交組成，不代表同一戶的漲跌。依登記季別彙總，已排除備註可辨識的特殊交易。</p>'+
+   '<details class="hist-table"><summary>看各季數字</summary><table><thead><tr><th>季別</th><th>筆數</th><th>中位單價（萬／坪）</th></tr></thead><tbody>'+rows+'</tbody></table></details>';
+ }).catch(function(){var box=$('recHist');if(box)box.innerHTML='<p class="hist-msg">長期走勢資料載入失敗，請稍後重試。</p>'});
 }
 populateRecordDistricts('板橋區');
 $('recCity').addEventListener('change',function(){populateRecordDistricts();$('recQuery').value='';loadRecords()});

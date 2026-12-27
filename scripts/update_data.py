@@ -4,7 +4,7 @@
 用法：python3 scripts/update_data.py [--force]
   --force：季別不變也重新下載、重建（用於官方更正資料後）
 流程：讀 assets/meta.json 的最新季 → 試下載下一季 → 有新資料就
-  build_assets.py（含寫回 LVR）→ roll_season.py（頁面季別、日期、筆數）→ build_pages.py（資料來源頁）
+  build_assets.py（含寫回 LVR）→ build_history.py（近 20 季門牌走勢）→ roll_season.py（頁面季別、日期、筆數）→ build_pages.py（資料來源頁）
 結束時輸出 changed=true/false 與 seasons=…，給 GitHub Actions 讀。
 """
 import os,sys,json,subprocess,tempfile,urllib.request,zipfile,io,shutil
@@ -42,6 +42,7 @@ try:
             raise SystemExit(f'下載 {s} 失敗')
     shutil.copy(meta_path,os.path.join(tmp,'old_meta.json'))
     run('scripts/build_assets.py',tmp,'assets','--seasons',f'{prev},{cur}','--write-lvr')
+    run('scripts/build_history.py',tmp,'assets','--download')
     run('scripts/roll_season.py','index.html',os.path.join(tmp,'old_meta.json'),meta_path)
     run('scripts/build_pages.py','.')
     out(changed='true',seasons=f'{prev},{cur}')

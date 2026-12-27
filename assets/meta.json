@@ -10,5 +10,8 @@
  "presale_projects": 1500,
  "presale_rows": 15628,
  "presale_cancel": 90,
- "districts": 158
+ "districts": 158,
+ "history_from": "110S4",
+ "history_to": "115S3",
+ "history_addresses": 97959
 }

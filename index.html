@@ -267,8 +267,8 @@ h1{font-size:clamp(30px,4.6vw,48px)}
 /* 分組導覽（桌機 sticky 頂部／手機底部） */
 #sitenav{position:sticky;top:8px;z-index:40;display:block;background:color-mix(in srgb,var(--card) 95%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:6px;margin:20px 0 4px;box-shadow:0 12px 32px rgba(11,60,48,.10)}
 .nav-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.nav-group{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;background:transparent;color:var(--mut);font-weight:900;font-size:15px;border-radius:12px;cursor:pointer;padding:8px 10px;font-family:inherit}
-.nav-group svg{width:19px;height:19px;flex:none}
+.nav-group{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;background:transparent;color:var(--mut);font-weight:900;font-size:18px;border-radius:12px;cursor:pointer;padding:8px 10px;font-family:inherit}
+.nav-group svg{width:22px;height:22px;flex:none}
 .nav-group:hover{background:var(--soft);color:var(--ink)}
 .nav-group.active{background:var(--teal);color:#fff}
 @media(prefers-color-scheme:dark){.nav-group.active{color:#06231c}#sitenav{box-shadow:0 12px 32px rgba(0,0,0,.35)}}
@@ -276,7 +276,7 @@ h1{font-size:clamp(30px,4.6vw,48px)}
 .nav-linkset{display:none;gap:4px;flex-wrap:wrap;justify-content:center}
 .nav-linkset.show{display:flex}
 .nav-panel-title{display:none}
-#sitenav .nav-linkset a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:0;background:transparent;color:var(--mut);font-weight:800;font-size:14px;text-decoration:none}
+#sitenav .nav-linkset a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:0;background:transparent;color:var(--mut);font-weight:800;font-size:16px;text-decoration:none}
 #sitenav .nav-linkset a:hover{background:var(--soft);color:var(--ink)}
 #sitenav .nav-linkset a.active{background:var(--mint);color:var(--teal);font-weight:900;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--teal2) 45%,transparent)}
 /* 群組標頭 */
@@ -531,7 +531,7 @@ h1 em{background:linear-gradient(90deg,var(--teal),var(--teal2));-webkit-backgro
  .nav-group{font-size:14px}
  .nav-linkset.show{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;mask-image:linear-gradient(90deg,#000 88%,transparent)}
  .nav-linkset.show::-webkit-scrollbar{display:none}
- #sitenav .nav-linkset a{flex:none;scroll-snap-align:start;padding:6px 14px;font-size:14px;border-radius:999px}
+ #sitenav .nav-linkset a{flex:none;scroll-snap-align:start;padding:6px 14px;font-size:16px;border-radius:999px}
  #sitenav .nav-linkset a.active{background:var(--teal);color:#fff;box-shadow:none}
  section{padding:20px 16px;border-radius:18px}
  .stats{gap:10px}.stat b{font-size:18px}

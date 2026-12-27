@@ -542,8 +542,13 @@ h1 em{background:linear-gradient(90deg,var(--teal),var(--teal2));-webkit-backgro
  .quick a{padding:14px}
 }
 @media(max-width:720px) and (prefers-color-scheme:dark){#sitenav .nav-linkset a.active{color:#0a1424}}
-@media(max-width:720px){.nav-groups .nav-group{white-space:nowrap;padding-left:0;padding-right:0;letter-spacing:-.05em}}
-@media(max-width:340px){.nav-groups{gap:0!important;padding-left:2px!important;padding-right:2px!important}.nav-groups .nav-group{letter-spacing:-.09em}}
+.ng-short{display:none}
+@media(max-width:720px){
+ .nav-groups .nav-group{white-space:nowrap;padding-left:0;padding-right:0;letter-spacing:-.02em;font-size:clamp(14px,4.2vw,18px)}
+ .nav-groups .nav-group svg{width:23px;height:23px}
+ .nav-group .ng-long{display:none}.nav-group .ng-short{display:inline}
+}
+@media(max-width:340px){.nav-groups{gap:0!important;padding-left:2px!important;padding-right:2px!important}}
 @media(prefers-reduced-motion:reduce){.quick a,.btn{transition:none}.quick a:hover,.btn:hover{transform:none}}
 </style>
 <noscript><style>[hidden]{display:block!important}.nav-links{display:block!important}.nav-linkset{display:flex!important}</style></noscript>
@@ -557,7 +562,7 @@ h1 em{background:linear-gradient(90deg,var(--teal),var(--teal2));-webkit-backgro
 <button type="button" class="nav-group" data-group="decision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg><span>決策試算</span></button>
 <button type="button" class="nav-group" data-group="market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M7 15.5l3.5-4 3 2.5L18 8.5"/></svg><span>行情洞察</span></button>
 <button type="button" class="nav-group" data-group="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>案件查詢</span></button>
-<button type="button" class="nav-group" data-group="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M3.5 6.5l1.2 1.2L7 5.4M3.5 12l1.2 1.2L7 10.9M3.5 17.5l1.2 1.2L7 16.4"/></svg><span>清單與諮詢</span></button>
+<button type="button" class="nav-group" data-group="list" aria-label="清單與諮詢"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M3.5 6.5l1.2 1.2L7 5.4M3.5 12l1.2 1.2L7 10.9M3.5 17.5l1.2 1.2L7 16.4"/></svg><span class="ng-long">清單與諮詢</span><span class="ng-short" aria-hidden="true">清單諮詢</span></button>
 </div><div class="nav-links" aria-label="子頁籤">
 <div class="nav-linkset" data-links-for="decision"><a href="#loan" data-route="loan">房貸試算</a><a href="#costs" data-route="costs">利率對照</a><a href="#total-cost" data-route="total-cost">買房總成本</a><a href="#prepay" data-route="prepay">提前還款</a><a href="#rentbuy" data-route="rentbuy">租 vs 買</a><a href="#subsidy" data-route="subsidy">租屋補助</a><a href="#tax" data-route="tax">房地合一稅</a><a href="#move" data-route="move">換屋試算</a><a href="#presale-pay" data-route="presale-pay">預售付款</a></div>
 <div class="nav-linkset" data-links-for="market"><a href="#price-sec" data-route="price-sec">實價決策台</a><a href="#budget" data-route="budget">預算找區</a><a href="#ranking" data-route="ranking">行政區排行</a><a href="#loan-stats" data-route="loan-stats">房貸條件</a><a href="#quadrant" data-route="quadrant">量價象限</a><a href="#deals" data-route="deals">低估掃描</a><a href="#yield-rank" data-route="yield-rank">租金排行</a><a href="#premium" data-route="premium">新案價差</a><a href="#method" data-route="method">資料方法</a></div>
@@ -3277,7 +3282,7 @@ var ALIAS={'':'home','home':'home','首頁':'home','main':'home',
  'decision':'group:decision','決策':'group:decision','決策試算':'group:decision',
  'market':'group:market','行情':'group:market','行情洞察':'group:market','insights':'quadrant',
  'cases':'group:cases','案件':'group:cases','案件查詢':'group:cases',
- 'list':'group:list','清單':'group:list','清單與諮詢':'group:list',
+ 'list':'group:list','清單':'group:list','清單與諮詢':'group:list','清單諮詢':'group:list',
  '房貸':'loan','利率':'costs','總成本':'total-cost','補助':'subsidy','租屋補助':'subsidy','稅':'tax',
  '實價':'price-sec','預算':'budget','排行':'ranking','逐筆':'records','預售':'presale','國產署':'fnp',
  '法拍':'foreclosure','諮詢':'consult','月報':'newsletter','情境':'scenario',

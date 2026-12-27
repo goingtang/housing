@@ -48,6 +48,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal2);outline-o
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.stats4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .stat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px}
 .stat small{color:var(--mut);display:block;font-size:12px;font-weight:700}.stat b{font-size:19px;line-height:1.3}
+.pp-chart{margin-top:16px;overflow-x:auto}.pp-chart svg{display:block;width:100%;height:auto;min-width:520px}
+.pp-chart text{font-size:11px;fill:var(--mut)}.pp-chart .lab{fill:var(--ink);font-weight:700}
 .note{background:var(--amberbg);border-radius:14px;padding:14px 16px;font-size:14px;margin-top:16px}
 .ok{background:var(--mint)}
 .btn{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:900;cursor:pointer}
@@ -474,7 +476,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--red);b
 <button type="button" class="nav-group" data-group="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>案件查詢</span></button>
 <button type="button" class="nav-group" data-group="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="M3.5 6.5l1.2 1.2L7 5.4M3.5 12l1.2 1.2L7 10.9M3.5 17.5l1.2 1.2L7 16.4"/></svg><span>清單與諮詢</span></button>
 </div><div class="nav-links" aria-label="子頁籤">
-<div class="nav-linkset" data-links-for="decision"><a href="#loan" data-route="loan">房貸試算</a><a href="#costs" data-route="costs">利率對照</a><a href="#total-cost" data-route="total-cost">買房總成本</a><a href="#prepay" data-route="prepay">提前還款</a><a href="#rentbuy" data-route="rentbuy">租 vs 買</a><a href="#subsidy" data-route="subsidy">租屋補助</a><a href="#tax" data-route="tax">房地合一稅</a></div>
+<div class="nav-linkset" data-links-for="decision"><a href="#loan" data-route="loan">房貸試算</a><a href="#costs" data-route="costs">利率對照</a><a href="#total-cost" data-route="total-cost">買房總成本</a><a href="#prepay" data-route="prepay">提前還款</a><a href="#rentbuy" data-route="rentbuy">租 vs 買</a><a href="#subsidy" data-route="subsidy">租屋補助</a><a href="#tax" data-route="tax">房地合一稅</a><a href="#move" data-route="move">換屋試算</a><a href="#presale-pay" data-route="presale-pay">預售付款</a></div>
 <div class="nav-linkset" data-links-for="market"><a href="#price-sec" data-route="price-sec">實價決策台</a><a href="#budget" data-route="budget">預算找區</a><a href="#ranking" data-route="ranking">行政區排行</a><a href="#quadrant" data-route="quadrant">量價象限</a><a href="#deals" data-route="deals">低估掃描</a><a href="#yield-rank" data-route="yield-rank">租金排行</a><a href="#premium" data-route="premium">新案價差</a><a href="#method" data-route="method">資料方法</a></div>
 <div class="nav-linkset" data-links-for="cases"><a href="#records" data-route="records">逐筆查詢</a><a href="#presale" data-route="presale">預售建案</a><a href="#fnp" data-route="fnp">國產署標售</a><a href="#foreclosure" data-route="foreclosure">法拍</a></div>
 <div class="nav-linkset" data-links-for="list"><a href="#checklist" data-route="checklist">看房清單</a><a href="#scenario" data-route="scenario">情境代碼</a><a href="#consult" data-route="consult">諮詢</a><a href="#newsletter" data-route="newsletter">行情月報</a></div>
@@ -673,6 +675,77 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--red);b
 <a href="https://pip.moi.gov.tw/V3/B/SCRB0105.aspx?F=%E7%A7%9F%E9%87%91%E8%A3%9C%E8%B2%BC" target="_blank" rel="noopener">內政部資格檢核及金額試算 ↗</a>
 <a href="https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032006/ch02/type2/gov10/num2/Eg.pdf" target="_blank" rel="noopener">115 年度修正規定（行政院公報）↗</a>
 </div>
+</section>
+
+<section id="move" class="subview" data-subview="move" tabindex="-1">
+<span class="pill">法源：所得稅法第 14 條之 8、土地稅法第 35 條</span>
+<h2>換屋試算：賣舊買新，錢夠不夠周轉？</h2>
+<p class="sub">把賣舊屋的稅、還清舊房貸後拿回的現金、新屋頭期與過渡期月付放在一起看。自住換屋在兩年內完成賣與買，可依「重購價額占出售價額的比率」申請退還或扣抵已繳的房地合一稅。</p>
+<p class="field-title">舊屋（出售）</p>
+<div class="fields fields-auto">
+<label>出售成交價（萬元）<input id="mvSell" type="number" value="1800"></label>
+<label>取得成本（萬元）<input id="mvCost" type="number" value="1200"></label>
+<label>可扣除費用（萬元）<input id="mvFee" type="number" value="45"></label>
+<label>土地漲價總數額（萬元）<input id="mvLand" type="number" value="40"></label>
+<label>持有年數<input id="mvHold" type="number" value="8" step="0.5"></label>
+<label>符合自住優惠？<select id="mvSelf"><option value="yes">是（設籍居住滿6年等）</option><option value="no">否</option></select></label>
+<label>舊房貸餘額（萬元）<input id="mvLoanO" type="number" value="600"></label>
+<label>舊房貸利率（%）<input id="mvRateO" type="number" value="2.2" step="0.05"></label>
+<label>舊房貸剩餘年數<input id="mvYearsO" type="number" value="18"></label>
+</div>
+<p class="field-title">新屋（購買）與過渡期</p>
+<div class="fields fields-auto">
+<label>新屋總價（萬元）<input id="mvNew" type="number" value="2600"></label>
+<label>新屋貸款成數（%）<input id="mvLtv" type="number" value="70" step="5"></label>
+<label>新屋利率（%）<input id="mvRateN" type="number" value="2.2" step="0.05"></label>
+<label>新屋貸款年限<input id="mvYearsN" type="number" value="30"></label>
+<label>買方交易費用（萬元）<input id="mvBuyFee" type="number" value="60"></label>
+<label>換屋順序<select id="mvOrder"><option value="sellfirst">先賣後買（過渡期租屋）</option><option value="buyfirst">先買後賣（過渡期雙房貸）</option></select></label>
+<label>過渡月數<input id="mvGap" type="number" value="4"></label>
+<label>過渡期月租（元，先賣後買）<input id="mvGapRent" type="number" value="28000" step="1000"></label>
+<label>可動用存款（萬元）<input id="mvSaved" type="number" value="300"></label>
+</div>
+<div class="stats stats4">
+<div class="stat"><small>舊屋房地合一稅</small><b id="mvTax">—</b></div>
+<div class="stat"><small>重購可退／可扣抵</small><b id="mvRefund">—</b></div>
+<div class="stat"><small>賣屋淨回收現金</small><b id="mvNet">—</b></div>
+<div class="stat"><small>新屋頭期＋費用</small><b id="mvDown">—</b></div>
+<div class="stat"><small>過渡期額外支出</small><b id="mvGapCost">—</b></div>
+<div class="stat"><small>新屋月付</small><b id="mvPayN">—</b></div>
+<div class="stat"><small>過渡期每月合計</small><b id="mvPayGap">—</b></div>
+<div class="stat"><small>資金結餘／缺口</small><b id="mvGapCash">—</b></div>
+</div>
+<div class="verdict" id="mvNote"></div>
+<div class="note">重購退稅條件：出售與重購都須是自住房地（本人、配偶或未成年子女設籍並居住），且兩者完成移轉登記的日期相距兩年內；先買後賣者在申報出售時直接扣抵。重購的房地若在五年內改作其他用途或再移轉，會追繳原退還或扣抵的稅額（所得稅法第 14 條之 8）。土地增值稅另有自用住宅用地重購退稅（土地稅法第 35 條），金額依地價計算，本工具不估算，請向地方稅務局申請試算。第二戶房貸成數與利率依中央銀行規定及各銀行審核而定，請先向銀行確認。</div>
+</section>
+
+<section id="presale-pay" class="subview" data-subview="presale-pay" tabindex="-1">
+<span class="pill">付款比例為範例，請依你的買賣契約填寫</span>
+<h2>預售屋付款期程：交屋前要準備多少現金？</h2>
+<p class="sub">預售屋多半分成「訂金與簽約金」「工程期款」「交屋貸款與尾款」三段付款，比例與期數各建案不同。輸入契約上的比例，看每一期要拿出多少、交屋後每月要繳多少。</p>
+<div class="fields fields-auto">
+<label>總價（萬元）<input id="ppTotal" type="number" value="2000"></label>
+<label>訂金＋簽約金（%）<input id="ppSign" type="number" value="10" step="1"></label>
+<label>工程期款合計（%）<input id="ppBuild" type="number" value="10" step="1"></label>
+<label>工程期款期數<input id="ppStages" type="number" value="8" min="1"></label>
+<label>簽約到交屋（月）<input id="ppMonths" type="number" value="36" min="1"></label>
+<label>交屋貸款成數（%）<input id="ppLtv" type="number" value="75" step="5"></label>
+<label>貸款利率（%）<input id="ppRate" type="number" value="2.2" step="0.05"></label>
+<label>貸款年限<input id="ppYears" type="number" value="30"></label>
+</div>
+<div class="stats stats4">
+<div class="stat"><small>簽約時付</small><b id="ppSignAmt">—</b></div>
+<div class="stat"><small>每期工程款</small><b id="ppStageAmt">—</b></div>
+<div class="stat"><small>交屋尾款（自備）</small><b id="ppTail">—</b></div>
+<div class="stat"><small>交屋前現金合計</small><b id="ppCash">—</b></div>
+<div class="stat"><small>交屋貸款</small><b id="ppLoan">—</b></div>
+<div class="stat"><small>交屋後月付</small><b id="ppPay">—</b></div>
+<div class="stat"><small>自備款平均每月要存</small><b id="ppSave">—</b></div>
+<div class="stat"><small>付款合計核對</small><b id="ppCheck">—</b></div>
+</div>
+<div class="pp-chart" id="ppChart" role="img" aria-label="預售屋各期付款金額"></div>
+<div class="verdict" id="ppNote"></div>
+<div class="note">工程期款假設在簽約後到交屋前平均分期；實際依建案工程進度（如開工、地下室完成、結構體每幾層）請款，時間可能前後移動。交屋貸款成數以銀行鑑價為準，鑑價低於成交價時，自備尾款會增加。交屋時另有契稅、規費、代書費與管理費預繳等費用，可到「買房總成本」估算。</div>
 </section>
 
 <section id="tax" class="subview" data-subview="tax" tabindex="-1">
@@ -1177,7 +1250,7 @@ $('newInt').textContent=wan(p.totalInt);
 $('prepayNote').innerHTML='每月多還 <b>'+fmt(v('extraM'))+' 元</b>'+(v('lump')?'，並在第 '+v('lumpYear')+' 年一次還 <b>'+v('lump')+' 萬元</b>':'')+'，貸款約在第 '+(p.months/12).toFixed(1)+' 年還清。若這筆錢的長期投資報酬明顯高於房貸利率、或緊急預備金不足，先不要急著提前還。';
 
 /* 實價台會同步補助行政區，所以先更新行情與自檢，再算租買，補貼才會即時帶入。 */
-renderLVR(); calcSubsidy(); calcRB(m); calcTax(); renderRateCompare(); renderTotalCost();
+renderLVR(); calcSubsidy(); calcRB(m); calcTax(); calcMove(); calcPresalePay(); renderRateCompare(); renderTotalCost();
 }
 function rentSubsidyDuration(){
  var mode=$('rentSubsidyYears').value;
@@ -1387,6 +1460,72 @@ $('bringSubsidyBtn').addEventListener('click',function(){
  calc();
  if(window.showRoute)showRoute('rentbuy');else location.hash='rentbuy';
 });
+/* ===== 換屋試算、預售屋付款期程 ===== */
+function houseTax(sellW,costW,feeW,landW,y,self){
+ var base=Math.max(0,(sellW-costW-feeW-landW)*10000),tax,rate;
+ if(self&&y>=6){tax=Math.max(0,base-4000000)*0.10;rate='自住 10%（400萬內免稅）'}
+ else{var r=y<=2?.45:y<=5?.35:y<=10?.20:.15;tax=base*r;rate=(r*100)+'%'}
+ return {base:base,tax:tax,label:rate};
+}
+function calcMove(){
+ if(!$('mvSell'))return;
+ var sell=v('mvSell'),self=$('mvSelf').value==='yes';
+ var t=houseTax(sell,v('mvCost'),v('mvFee'),v('mvLand'),v('mvHold'),self);
+ var newP=v('mvNew')*10000,ratio=sell>0?Math.min(1,v('mvNew')/sell):0;
+ var refund=self?t.tax*ratio:0;
+ var net=sell*10000-v('mvFee')*10000-t.tax+refund-v('mvLoanO')*10000;
+ var loanN=newP*Math.min(100,Math.max(0,v('mvLtv')))/100;
+ var down=newP-loanN+v('mvBuyFee')*10000;
+ var payN=pmt(loanN,v('mvRateN')/1200,Math.max(1,v('mvYearsN')*12));
+ var payO=pmt(v('mvLoanO')*10000,v('mvRateO')/1200,Math.max(1,v('mvYearsO')*12));
+ var gap=Math.max(0,v('mvGap')),first=$('mvOrder').value;
+ var gapCost=first==='buyfirst'?payO*gap:v('mvGapRent')*gap;
+ var bal=v('mvSaved')*10000+net-down-gapCost;
+ $('mvTax').textContent=wan(t.tax);
+ $('mvRefund').textContent=self?wan(refund):'不適用';
+ $('mvNet').textContent=wan(net);
+ $('mvDown').textContent=wan(down);
+ $('mvGapCost').textContent=wan(gapCost);
+ $('mvPayN').textContent=fmt(payN)+' 元';
+ $('mvPayGap').textContent=fmt(first==='buyfirst'?payN+payO:v('mvGapRent'))+' 元';
+ $('mvGapCash').textContent=(bal>=0?'結餘 ':'缺口 ')+wan(Math.abs(bal));
+ var msg='舊屋課稅所得 <b>'+wan(t.base)+'</b>，適用 '+t.label+'；';
+ msg+=self?'新屋總價占舊屋售價 <b>'+(ratio*100).toFixed(0)+'%</b>，可退還或扣抵約 <b>'+wan(refund)+'</b>。':'未勾選自住，不適用重購退稅。';
+ if(first==='buyfirst')msg+=' 先買後賣時，新屋頭期要在舊屋賣掉前付出，交屋前至少要準備 <b>'+wan(down)+'</b>，若存款不足需靠過橋貸款或延後交屋。';
+ else msg+=' 先賣後買時，舊屋價款先回到手上，過渡期每月租金 <b>'+fmt(v('mvGapRent'))+' 元</b>。';
+ $('mvNote').innerHTML=msg;
+}
+function calcPresalePay(){
+ if(!$('ppTotal'))return;
+ var T=v('ppTotal')*10000,sp=Math.max(0,v('ppSign')),bp=Math.max(0,v('ppBuild')),lp=Math.max(0,v('ppLtv'));
+ var n=Math.max(1,Math.round(v('ppStages'))),M=Math.max(1,Math.round(v('ppMonths')));
+ var over=sp+bp+lp>100;
+ var sign=T*sp/100,build=T*bp/100,loan=T*lp/100,tail=Math.max(0,T-sign-build-loan);
+ var stage=build/n,cash=sign+build+tail;
+ var pay=pmt(loan,v('ppRate')/1200,Math.max(1,v('ppYears')*12));
+ $('ppSignAmt').textContent=wan(sign);$('ppStageAmt').textContent=wan(stage)+' × '+n;
+ $('ppTail').textContent=wan(tail);$('ppCash').textContent=wan(cash);
+ $('ppLoan').textContent=wan(loan);$('ppPay').textContent=fmt(pay)+' 元';
+ $('ppSave').textContent=wan((build+tail)/M)+'／月';
+ $('ppCheck').textContent=over?'比例超過 100%':wan(sign+build+tail+loan);
+ // 付款時點：0 月簽約；工程款平均落在 1..M-1；M 月交屋
+ var pts=[{m:0,a:sign,k:'簽約'}];
+ for(var i=1;i<=n;i++)pts.push({m:Math.max(1,Math.round(M*i/(n+1))),a:stage,k:'工程 '+i});
+ pts.push({m:M,a:tail,k:'交屋尾款'});
+ var W=720,H=190,L=12,R=12,top=26,base=150,mx=Math.max.apply(null,pts.map(function(p){return p.a}))||1;
+ var bw=Math.max(6,Math.min(28,(W-L-R)/(pts.length*1.8)));
+ var svg='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+ svg+='<line x1="'+L+'" y1="'+base+'" x2="'+(W-R)+'" y2="'+base+'" stroke="currentColor" stroke-opacity=".25"/>';
+ pts.forEach(function(p,i){
+  var x=L+bw/2+(W-L-R-bw)*p.m/M,h=(base-top)*p.a/mx,last=i===pts.length-1,first=i===0;
+  svg+='<rect x="'+(x-bw/2).toFixed(1)+'" y="'+(base-h).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,h).toFixed(1)+'" rx="3" fill="var(--'+(first||last?'teal':'teal2')+')"/>';
+  if(first||last||n<=6||i===1)svg+='<text class="lab" x="'+x.toFixed(1)+'" y="'+(base-h-6).toFixed(1)+'" text-anchor="'+(first?'start':last?'end':'middle')+'">'+(p.a/10000).toLocaleString('zh-TW',{maximumFractionDigits:0})+' 萬</text>';
+  if(first||last)svg+='<text x="'+x.toFixed(1)+'" y="'+(base+16)+'" text-anchor="'+(first?'start':'end')+'">'+p.k+'（第 '+p.m+' 月）</text>';
+ });
+ svg+='<text x="'+(W/2)+'" y="'+(base+34)+'" text-anchor="middle">中間為 '+n+' 期工程款，假設平均分布</text></svg>';
+ $('ppChart').innerHTML=svg;
+ $('ppNote').innerHTML=over?'訂簽、工程款與貸款成數合計超過 100%，請檢查契約比例。':'簽約後到交屋的 '+M+' 個月內，除簽約金外還要再拿出 <b>'+wan(build+tail)+'</b>；交屋後貸款 <b>'+wan(loan)+'</b>，每月約繳 <b>'+fmt(pay)+' 元</b>。';
+}
 function calcTax(){
 var base=Math.max(0,(v('sellP')-v('costP')-v('feeP')-v('landUp'))*10000), y=v('holdY'), rate, tax, label;
 if($('selfUse').value==='yes'&&y>=6){label='自住 10%（400萬內免稅）';tax=Math.max(0,base-4000000)*0.10}
@@ -2788,7 +2927,7 @@ if($('premMoreBtn'))$('premMoreBtn').addEventListener('click',function(){premSho
 ['premCity','premSort','premMin'].forEach(function(id){$(id).addEventListener('change',function(){premShown=20;renderPremium()})});
 
 /* ===== 優化 5：情境代碼（URL hash 還原，不讀取頁面自身網址） ===== */
-var SCENARIO_FIELDS=['price','down','rate','years','grace','income','saved','saveM','customRate','houseVal','landVal','deedKind','agentFee','brokerPct','renoWan','otherWan','extraM','lump','lumpYear','rent','rentG','rentSubsidy','rentSubsidyYears','rentSubsidyCustomYears','apprec','holdM','buyCost','sellCost','invR','horizon','targetPing','parkingPrice','budgetWan','budgetPing','budgetRoute','budgetSort','budgetCostMode','budgetParkingMode','houseName','askP'];
+var SCENARIO_FIELDS=['price','down','rate','years','grace','income','saved','saveM','customRate','houseVal','landVal','deedKind','agentFee','brokerPct','renoWan','otherWan','extraM','lump','lumpYear','rent','rentG','rentSubsidy','rentSubsidyYears','rentSubsidyCustomYears','apprec','holdM','buyCost','sellCost','invR','horizon','targetPing','parkingPrice','budgetWan','budgetPing','budgetRoute','budgetSort','budgetCostMode','budgetParkingMode','houseName','askP','mvSell','mvCost','mvFee','mvLand','mvHold','mvSelf','mvLoanO','mvRateO','mvYearsO','mvNew','mvLtv','mvRateN','mvYearsN','mvBuyFee','mvOrder','mvGap','mvGapRent','mvSaved','ppTotal','ppSign','ppBuild','ppStages','ppMonths','ppLtv','ppRate','ppYears'];
 function encodeScenario(){
 var o={c:$('lvrCity').value,d:$('lvrDistrict').value,f:{}};
 SCENARIO_FIELDS.forEach(function(id){if($(id))o.f[id]=$(id).value});

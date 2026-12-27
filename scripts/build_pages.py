@@ -11,6 +11,7 @@ from seasons import period,slash_range
 M=json.load(open(os.path.join(ROOT,'assets','meta.json'),encoding='utf-8'))
 BUILT=M['built'].replace('-','/')
 ML=json.load(open(os.path.join(ROOT,'assets','moi-loans.json'),encoding='utf-8'))
+AF=json.load(open(os.path.join(ROOT,'assets','moi-afford.json'),encoding='utf-8'))
 SITE='房貸／租屋／買房決策工具'
 URL='https://housing.kimrich.com/'
 DOMAIN='housing.kimrich.com'
@@ -138,7 +139,7 @@ groups=[
   ('price-sec','實價決策台','選縣市與行政區，看 115S3 單價 p25／p50／p75 與季變化，再輸入物件開價，看它落在該區第幾百分位。'),
   ('budget','預算找區','輸入總預算，先扣除稅費、仲介、裝潢與車位等支出，再比對各行政區中位單價，列出買得起的區並對照捷運路線。'),
   ('ranking','行政區排行','依件數、中位單價或季變化排序六都行政區。'),
-  ('loan-stats','房貸條件','看內政部統計的六都「本季新增購屋貸款」平均利率、貸款成數與期數，以及近年利率走勢，可一鍵帶入房貸試算。'),
+  ('loan-stats','房貸條件','看內政部統計的六都「本季新增購屋貸款」平均利率、貸款成數與期數，以及近年利率走勢，可一鍵帶入房貸試算；同頁也有官方房貸負擔率與房價所得比。'),
   ('quadrant','量價象限','比較 115S3 與 115S2 的件數與中位單價變化，把行政區分成四個象限。'),
   ('deals','低估掃描','列出單價明顯低於該區 p25 的逐筆成交，方便追查原因。低於行情常有屋況、持分或增建等理由，請先查證。'),
   ('yield-rank','租金排行','以租金中位數對照買賣中位單價，計算毛租金殖利率。'),
@@ -197,6 +198,7 @@ SRC=[
  ('同門牌長期走勢',f'內政部 {M["history_from"]}–{M["history_to"]} 季度批次檔（買賣），{M["history_addresses"]:,} 個門牌',f'買賣登記 {slash_range(period(M["history_from"])[0],period(M["history_to"])[1])}',f'{BUILT} 整理'),
  ('預售建案、新案價差',f'內政部 {M["prev"]}＋{M["cur"]} 季度批次檔（預售屋買賣），{M["presale_projects"]:,} 個建案',f'交易日期 {slash_range(period(M["prev"],"early")[0],period(M["cur"],"early")[1])}',f'{BUILT} 整理'),
  ('房貸條件',f'內政部不動產資訊平台住宅統計（E3030）：本季新增購置住宅貸款平均利率、成數、期數',f'{ML["periods"][0]}–{ML["periods"][-1]}（季）',f'{ML["downloaded"].replace("-","/")} 下載'),
+ ('房價負擔能力',f'內政部不動產資訊平台「房價負擔能力統計」季報（E1050）：房貸負擔率、房價所得比',f'{AF["periods"][0]}–{AF["periods"][-1]}（季）',f'{AF["downloaded"].replace("-","/")} 下載'),
  ('國產署標售','財政部國有財產署標售公告（政府資料開放平臺「國有非公用財產標售不動產資訊」）','144 列不動產標示','2026/12/14 22:14 快照'),
  ('法拍','司法院法拍公告查詢系統（本站不轉載案件，只提供查詢步驟）','以法院公告為準','2026/12/14 核對資料集現況'),
  ('利率對照','財政部國庫署青安 3.0 貸款原則；中央銀行公布之五大銀行新承做購屋貸款加權平均利率（中央社 2026/11/20 報導）','10 月五大銀行利率','2026/12 查證'),

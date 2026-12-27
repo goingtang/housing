@@ -55,6 +55,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal2);outline-o
 .ls-row .ls-bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.ls-row .ls-bar i{display:block;height:100%;background:var(--teal2);border-radius:99px}
 .ls-row.on{font-weight:900}.ls-row.on .ls-bar i{background:var(--teal)}.ls-row.nat .ls-bar i{background:var(--mut)}.ls-row b{font-variant-numeric:tabular-nums}
 .hist-line2{fill:none;stroke:var(--mut);stroke-width:2;stroke-dasharray:5 4}.hist-dot2{fill:var(--mut);stroke:var(--card);stroke-width:2}.hist-wrap svg .ls-lab{font-weight:700;fill:var(--ink)}
+.ls-afford{margin-top:26px;padding-top:18px;border-top:2px dashed var(--line)}
+.ls-afford h3{font-family:"Noto Serif TC",serif;font-size:21px;margin:0 0 4px}
+.ls-grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.ls-grid2{grid-template-columns:1fr}}
+.ls-row .ls-bar{position:relative}
+.ls-row .ls-bar em{position:absolute;top:0;bottom:0;width:2px;background:var(--card);opacity:.9}
+.ls-ref{font-size:12px;color:var(--mut);margin:6px 0 0}
+.hist-table tr.on td{font-weight:900;color:var(--ink)}
+.hist-ref{stroke:var(--mut);stroke-width:1;stroke-dasharray:2 4;opacity:.6}
 .hist-wrap{margin:16px 0 4px;padding-top:14px;border-top:1px solid var(--line)}.hist-wrap h4{margin:0 0 6px}
 .hist-wrap svg{display:block;width:100%;height:auto;max-width:720px;overflow:visible}.hist-wrap svg text{font-size:11px;fill:var(--mut)}.hist-wrap .hist-unit{font-weight:700}
 .hist-grid{stroke:var(--line);stroke-width:1}.hist-line{fill:none;stroke:var(--teal);stroke-width:2;stroke-linejoin:round}
@@ -915,13 +924,21 @@ h1 em{background:linear-gradient(90deg,var(--teal),var(--teal2));-webkit-backgro
 
 <section id="loan-stats" class="subview" data-subview="loan-stats" tabindex="-1">
 <span class="pill" id="lsPill">內政部不動產資訊平台 · 住宅統計</span>
-<h2>六都房貸條件：大家實際貸到幾 %、幾成、幾年？</h2>
+<h2>六都房貸條件與負擔能力：大家貸到幾 %、幾成、幾年？買得起嗎？</h2>
 <p class="sub">這是內政部住宅統計中「本季新增購置住宅貸款」的縣市平均值，反映該季新承作房貸的整體狀況，不是個人能貸到的條件。個人利率、成數與年限仍依銀行審核、擔保品與央行規定而定。</p>
 <label class="ls-pick">比較城市<select id="lsCity"><option>臺北市</option><option>新北市</option><option>桃園市</option><option>臺中市</option><option>臺南市</option><option>高雄市</option></select></label>
 <div class="ls-grid" id="lsBars"><p class="hist-msg">正在載入內政部統計…</p></div>
 <div class="hist-wrap" id="lsTrend"></div>
 <div class="record-actions"><button class="btn" type="button" id="lsApply">帶入房貸試算</button><span class="hist-msg" id="lsMsg"></span></div>
 <div class="note">資料來源：內政部不動產資訊平台「統計資訊整合項目下載區」（E3030）住宅金融類，<span id="lsSrcNote">官方 CSV 原值，未經推算</span>。數字為縣市層級，不代表個別行政區；貸款期數為官方月數，「約幾年」為月數除以 12。「帶入房貸試算」會把所選城市最新一季的平均利率與期數（四捨五入到整年）填進房貸試算，請再依自己的銀行條件調整。</div>
+<div class="ls-afford" id="lsAfford">
+<h3 id="lsAffTitle">買得起嗎？官方房價負擔能力</h3>
+<p class="sub">內政部以「中位數房價」對「中位數家戶可支配所得」計算兩個指標：<b>房貸負擔率</b>是每月房貸占月所得的比例，<b>房價所得比</b>是房價等於幾年所得。數字越高，代表一般家庭買房越吃力。</p>
+<div class="ls-grid ls-grid2" id="lsAffBars"><p class="hist-msg">正在載入房價負擔能力統計…</p></div>
+<div class="hist-wrap" id="lsAffTrend"></div>
+<details class="hist-table" id="lsAffAll"></details>
+<div class="note">資料來源：內政部不動產資訊平台「房價負擔能力統計」季報（E1050），<span id="lsAffSrc">官方發布值，未經推算</span>。房貸負擔率＝中位數住宅價格的貸款月付額 ÷ 中位數月家戶可支配所得，官方統一假設<b>貸款七成、20 年本利均攤</b>、五大銀行新承做房貸利率；房價所得比＝中位數住宅價格 ÷ 中位數家戶年可支配所得。官方假設和上方實際新承作條件（約六成、27 年）不同，兩組數字不能直接相比。108 年第 4 季以前的報告稱為「貸款負擔率」，定義相同。</div>
+</div>
 </section>
 
 <section id="ranking" class="subview" data-subview="ranking" tabindex="-1">
@@ -1556,40 +1573,75 @@ function renderLoanStats(){
   return '<div class="ls-card"><h4>'+d[1]+'（'+lsShort(last)+'）</h4>'+C.map(function(c,i){var v=vals[i];
    return '<div class="ls-row'+(c===city?' on':'')+(c==='全國'?' nat':'')+'"><span>'+c+(c===city?' ◀':'')+'</span><span class="ls-bar"><i style="width:'+(v==null?0:(v/mx*100).toFixed(1))+'%"></i></span><b>'+(v==null?'無資料':d[2](v))+'</b></div>'}).join('')+'</div>';
  }).join('');
- // 利率走勢：110Q1 起，所選城市與全國
- var i0=Math.max(0,P.indexOf('110Q1')),idx=[];for(var i=i0;i<=n;i++)idx.push(i);
- var box=$('lsTrend'),W=Math.round(Math.max(300,Math.min(720,box.clientWidth||640))),H=W<480?210:230,L=40,R=W<480?52:60,T=16,B=34,step=W<480?8:4;
- var ser=[[city,D.series.rate[city],'hist-line','hist-dot'],['全國',D.series.rate['全國'],'hist-line2','hist-dot2']];
- var all=[];ser.forEach(function(s){idx.forEach(function(i){if(s[1][i]!=null)all.push(s[1][i])})});
- var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all),pad=Math.max((hi-lo)*.12,.05);lo-=pad;hi+=pad;
+ var i0=Math.max(0,P.indexOf('110Q1'));
+ var rows=[];for(var i=n;i>=i0;i--)rows.push('<tr><td>'+lsShort(P[i])+'</td><td>'+lsNum(D.series.rate[city][i],2)+'</td><td>'+lsNum(D.series.rate['全國'][i],2)+'</td><td>'+lsNum(D.series.ltv[city][i],0)+'</td><td>'+lsNum(D.series.term[city][i],0)+'</td></tr>');
+ lsLine($('lsTrend'),{title:'平均利率走勢',P:P,i0:i0,city:city,S:D.series.rate,dp:2,unit:'%',aria:city+'與全國本季新增購屋貸款平均利率走勢',
+  msg:'實線為'+city+'，虛線為全國。'+lsShort(P[i0])+' '+city+'平均利率 '+D.series.rate[city][i0].toFixed(2)+'%，'+lsShort(P[n])+' 為 '+D.series.rate[city][n].toFixed(2)+'%。',
+  head:'<th>季別</th><th>'+city+'利率（%）</th><th>全國利率（%）</th><th>'+city+'成數</th><th>'+city+'期數（月）</th>',rows:rows.join('')});
+ $('lsSrcNote').textContent='官方 CSV 原值，未經推算，'+D.downloaded.replace(/-/g,'/')+' 下載';
+}
+function lsNum(v,d){return v==null?'—':v.toFixed(d)}
+function lsLine(box,o){
+ var P=o.P,n=P.length-1,idx=[];for(var i=o.i0;i<=n;i++)idx.push(i);
+ var W=Math.round(Math.max(300,Math.min(720,box.clientWidth||640))),H=W<480?210:230,L=40,R=W<480?52:60,T=16,B=34,step=Math.max(1,Math.ceil(idx.length/(W<480?4:7)));
+ var ser=[[o.city,o.S[o.city],'hist-line','hist-dot'],['全國',o.S['全國'],'hist-line2','hist-dot2']];
+ var all=(o.refs||[]).slice();ser.forEach(function(s){idx.forEach(function(i){if(s[1][i]!=null)all.push(s[1][i])})});
+ var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all),pad=Math.max((hi-lo)*.12,.05),gs=3;
+ if(o.tick){lo=Math.floor(lo/o.tick)*o.tick;hi=Math.ceil(hi/o.tick)*o.tick;gs=Math.round((hi-lo)/o.tick)}else{lo-=pad;hi+=pad}
  var X=function(k){return L+(W-L-R)*k/(idx.length-1)},Y=function(v){return T+(H-T-B)*(1-(v-lo)/(hi-lo))};
- var g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+city+'與全國本季新增購屋貸款平均利率走勢，'+lsShort(P[i0])+' 至 '+lsShort(last)+'">';
- for(var k=0;k<=3;k++){var gv=lo+(hi-lo)*k/3,gy=Y(gv);g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'" class="hist-grid"/><text x="'+(L-6)+'" y="'+(gy+4).toFixed(1)+'" text-anchor="end">'+gv.toFixed(2)+'</text>'}
- idx.forEach(function(i,k){var e=k===idx.length-1;if((k%step===0&&idx.length-1-k>step*.75)||e)g+='<text x="'+X(k).toFixed(1)+'" y="'+(H-12)+'" text-anchor="'+(k===0?'start':e?'end':'middle')+'">'+lsShort(P[i])+'</text>'});
+ var g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+o.aria+'，'+lsShort(P[o.i0])+' 至 '+lsShort(P[n])+'">';
+ for(var k=0;k<=gs;k++){var gv=lo+(hi-lo)*k/gs,gy=Y(gv);g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'" class="hist-grid"/><text x="'+(L-6)+'" y="'+(gy+4).toFixed(1)+'" text-anchor="end">'+gv.toFixed(o.tdp==null?2:o.tdp)+'</text>'}
+ (o.refs||[]).forEach(function(r){var ry=Y(r);g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+ry.toFixed(1)+'" y2="'+ry.toFixed(1)+'" class="hist-ref"/>'});
+ idx.forEach(function(i,k){var e=k===idx.length-1;if((k%step===0&&idx.length-1-k>=step)||e)g+='<text x="'+X(k).toFixed(1)+'" y="'+(H-12)+'" text-anchor="'+(k===0?'start':e?'end':'middle')+'">'+lsShort(P[i])+'</text>'});
  var ends=[];
  ser.forEach(function(s){
   var pts=[];idx.forEach(function(i,k){if(s[1][i]!=null)pts.push([k,s[1][i],P[i]])});
   g+='<polyline class="'+s[2]+'" points="'+pts.map(function(p){return X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)}).join(' ')+'"/>';
-  pts.forEach(function(p){g+='<g class="hist-pt"><title>'+s[0]+' '+lsShort(p[2])+'：'+p[1].toFixed(2)+'%</title><circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="9" class="hist-hit"/><circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="3" class="'+s[3]+'"/></g>'});
+  var many=idx.length>24;
+  pts.forEach(function(p,j){var r=many&&j<pts.length-1?0:3;g+='<g class="hist-pt"><title>'+s[0]+' '+lsShort(p[2])+'：'+p[1].toFixed(o.dp)+o.unit+'</title><circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="9" class="hist-hit"/><circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="'+r+'" class="'+s[3]+'"/></g>'});
   var lp=pts[pts.length-1];ends.push({y:Y(lp[1]),t:s[0]});
  });
  if(Math.abs(ends[0].y-ends[1].y)<13){var mid=(ends[0].y+ends[1].y)/2,up=ends[0].y<=ends[1].y?0:1;ends[up].y=mid-7;ends[1-up].y=mid+7}
  ends.forEach(function(e){g+='<text class="ls-lab" x="'+(W-R+6)+'" y="'+(e.y+4).toFixed(1)+'">'+e.t+'</text>'});
- g+='<text x="'+L+'" y="11" class="hist-unit">%</text></svg>';
- var rows=idx.slice().reverse().map(function(i){return '<tr><td>'+lsShort(P[i])+'</td><td>'+(D.series.rate[city][i]==null?'—':D.series.rate[city][i].toFixed(2))+'</td><td>'+(D.series.rate['全國'][i]==null?'—':D.series.rate['全國'][i].toFixed(2))+'</td><td>'+(D.series.ltv[city][i]==null?'—':D.series.ltv[city][i].toFixed(0))+'</td><td>'+(D.series.term[city][i]==null?'—':D.series.term[city][i].toFixed(0))+'</td></tr>'}).join('');
- box.innerHTML='<h4>平均利率走勢（'+lsShort(P[i0])+'–'+lsShort(last)+'）</h4>'+g+
-  '<p class="hist-msg">實線為'+city+'，虛線為全國。'+lsShort(P[i0])+' '+city+'平均利率 '+D.series.rate[city][i0].toFixed(2)+'%，'+lsShort(last)+' 為 '+D.series.rate[city][n].toFixed(2)+'%。</p>'+
-  '<details class="hist-table"><summary>看各季數字</summary><table><thead><tr><th>季別</th><th>'+city+'利率（%）</th><th>全國利率（%）</th><th>'+city+'成數</th><th>'+city+'期數（月）</th></tr></thead><tbody>'+rows+'</tbody></table></details>';
- $('lsSrcNote').textContent='官方 CSV 原值，未經推算，'+D.downloaded.replace(/-/g,'/')+' 下載';
+ g+='<text x="'+L+'" y="11" class="hist-unit">'+o.unit+'</text></svg>';
+ box.innerHTML='<h4>'+o.title+'（'+lsShort(P[o.i0])+'–'+lsShort(P[n])+'）</h4>'+g+'<p class="hist-msg">'+o.msg+'</p>'+
+  '<details class="hist-table"><summary>看各季數字</summary><table><thead><tr>'+o.head+'</tr></thead><tbody>'+o.rows+'</tbody></table></details>';
+}
+var moiAfford=null;
+function lsSign(v,d){return (v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(d)}
+function renderAfford(){
+ var D=moiAfford;if(!D||!$('lsAffBars'))return;
+ var city=$('lsCity').value,P=D.periods,n=P.length-1,last=P[n];
+ var C=['全國','臺北市','新北市','桃園市','臺中市','臺南市','高雄市'];
+ $('lsAffTitle').textContent='買得起嗎？官方房價負擔能力（'+lsPeriod(last)+'）';
+ var defs=[['burden','房貸負擔率（%）',function(v){return v.toFixed(2)+'%'},[30,40,50]],['pir','房價所得比（倍）',function(v){return v.toFixed(2)+' 倍'},[]]];
+ $('lsAffBars').innerHTML=defs.map(function(d){
+  var vals=C.map(function(c){return D.series[d[0]][c][n]}),mx=Math.max.apply(null,vals)*1.04;if(d[3].length)mx=Math.max(mx,70);
+  var ticks=d[3].map(function(t){return '<em style="left:'+(t/mx*100).toFixed(1)+'%"></em>'}).join('');
+  return '<div class="ls-card"><h4>'+d[1]+'（'+lsShort(last)+'）</h4>'+C.map(function(c,i){var v=vals[i];
+   return '<div class="ls-row'+(c===city?' on':'')+(c==='全國'?' nat':'')+'"><span>'+c+(c===city?' ◀':'')+'</span><span class="ls-bar"><i style="width:'+(v/mx*100).toFixed(1)+'%"></i>'+ticks+'</span><b>'+d[2](v)+'</b></div>'}).join('')+
+   (d[3].length?'<p class="ls-ref">長條上的細線為 30%、40%、50%，是官方說明各縣市時使用的分段。</p>':'')+'</div>';
+ }).join('');
+ var ch=D.change[city];
+ var rows=[];for(var i=n;i>=0;i--)rows.push('<tr><td>'+lsShort(P[i])+'</td><td>'+D.series.burden[city][i].toFixed(2)+'</td><td>'+D.series.burden['全國'][i].toFixed(2)+'</td><td>'+D.series.pir[city][i].toFixed(2)+'</td><td>'+D.series.pir['全國'][i].toFixed(2)+'</td></tr>');
+ lsLine($('lsAffTrend'),{title:'房貸負擔率走勢',P:P,i0:0,city:city,S:D.series.burden,dp:2,tdp:0,tick:10,unit:'%',refs:[30,40,50],aria:city+'與全國房貸負擔率走勢',
+  msg:'實線為'+city+'，虛線為全國；30%、40%、50% 以點狀線標示。'+lsShort(last)+' '+city+'房貸負擔率 '+D.series.burden[city][n].toFixed(2)+'%，官方公布較上季 '+lsSign(ch.burden_qoq,2)+' 個百分點、較去年同季 '+lsSign(ch.burden_yoy,2)+' 個百分點；房價所得比 '+D.series.pir[city][n].toFixed(2)+' 倍。',
+  head:'<th>季別</th><th>'+city+'負擔率（%）</th><th>全國負擔率（%）</th><th>'+city+'房價所得比</th><th>全國房價所得比</th>',rows:rows.join('')});
+ $('lsAffAll').innerHTML='<summary>看全國 '+D.latest_all.length+' 縣市（'+lsShort(last)+'）</summary><table><thead><tr><th>縣市</th><th>房貸負擔率（%）</th><th>季變動</th><th>年變動</th><th>房價所得比（倍）</th></tr></thead><tbody>'+
+  D.latest_all.map(function(r){return '<tr'+(r.city===city?' class="on"':'')+'><td>'+r.city+(r.small_sample?'*':'')+'</td><td>'+r.burden.toFixed(2)+'</td><td>'+lsSign(r.burden_qoq,2)+'</td><td>'+lsSign(r.burden_yoy,2)+'</td><td>'+r.pir.toFixed(2)+'</td></tr>'}).join('')+
+  '</tbody></table><p class="hist-msg">* 官方註記：該縣市當季實價登錄樣本少於 100 筆。季變動、年變動單位為百分點，皆為官方公布值。</p>';
+ $('lsAffSrc').textContent='官方發布值，未經推算，'+D.downloaded.replace(/-/g,'/')+' 下載';
 }
 function initLoanStats(){
  if(!$('lsBars'))return;
  var c=$('lvrCity')&&$('lvrCity').value;if(c&&[].some.call($('lsCity').options,function(o){return o.value===c}))$('lsCity').value=c;
- if(moiLoans){renderLoanStats();return}
+ if(moiLoans&&moiAfford){renderLoanStats();renderAfford();return}
  fetch('assets/moi-loans.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){moiLoans=d;renderLoanStats()})
  .catch(function(){$('lsBars').innerHTML='<p class="hist-msg">內政部房貸統計載入失敗，請稍後重試。</p>'});
+ fetch('assets/moi-afford.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){moiAfford=d;renderAfford()})
+ .catch(function(){$('lsAffBars').innerHTML='<p class="hist-msg">房價負擔能力統計載入失敗，請稍後重試。</p>'});
 }
-$('lsCity').addEventListener('change',function(){$('lsMsg').textContent='';renderLoanStats()});
+$('lsCity').addEventListener('change',function(){$('lsMsg').textContent='';renderLoanStats();renderAfford()});
 $('lsApply').addEventListener('click',function(){
  if(!moiLoans)return;var c=$('lsCity').value,n=moiLoans.periods.length-1;
  var r=moiLoans.series.rate[c][n],t=moiLoans.series.term[c][n];if(r==null||t==null)return;

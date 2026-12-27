@@ -10,10 +10,17 @@
 
 「同門牌長期走勢」讀取 `assets/history/*.json`，由 `scripts/build_history.py` 從最近 20 季季度檔產生（缺的季別加 `--download` 自動下載）。
 
-「房貸條件」讀取 `assets/moi-loans.json`，由 `scripts/build_moi_loans.py` 從內政部不動產資訊平台住宅統計（E3030）的三個官方 CSV 產生。官方原始檔（E3030、E4040，2026-12-27 下載）保存在 `claude/moi-housing-stats` 分支的 `data/moi/`，不合併進網站。這個平台會擋自動化連線，所以不接進自動更新；換季時請手動下載新檔，再執行：
+「房貸條件」頁讀取兩個檔案，都只用官方原值：
+
+- `assets/moi-loans.json`：由 `scripts/build_moi_loans.py` 從住宅統計（E3030）的三個官方 CSV 產生，內容是本季新增購屋貸款的平均利率、成數、期數。
+- `assets/moi-afford.json`：由 `scripts/build_moi_affordability.py` 從「房價負擔能力統計」季報 PDF（E1050）產生，內容是房貸負擔率與房價所得比。腳本會核對 PDF 雜湊與 `data/moi/manifest.json` 一致，並檢查每季官方公布的季變動值等於前後兩季的差。
+
+官方原始檔（E3030、E4040、E1050，2026-12-27 下載）放在 `data/moi/`，說明見 `data/moi/README.md`。內政部不動產資訊平台會擋自動化連線，所以這兩組資料不接進自動更新；換季時用 `scripts/moi_browser_fetch.js` 手動下載新檔、更新 `data/moi/`，再執行：
 
 ```bash
-python3 scripts/build_moi_loans.py <CSV 資料夾> assets --downloaded YYYY-MM-DD
+python3 scripts/build_moi_loans.py data/moi/E3030 assets --downloaded YYYY-MM-DD
+python3 scripts/build_moi_affordability.py data/moi assets --downloaded YYYY-MM-DD
+python3 scripts/build_pages.py .
 ```
 
 ### 自動更新

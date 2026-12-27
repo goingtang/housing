@@ -6,16 +6,30 @@
 
 ## 資料檔（assets/）
 
-「社區／門牌逐筆查詢」「低估掃描」讀取 `assets/records/*.json`，「預售建案查詢」讀取 `assets/presale/*.json`。這些檔案由 `scripts/build_assets.py` 從內政部不動產成交案件實際資訊（政府資料開放授權條款第 1 版）115S2、115S3 季度批次檔產生：
+「社區／門牌逐筆查詢」「低估掃描」讀取 `assets/records/*.json`，「預售建案查詢」讀取 `assets/presale/*.json`，主頁內的行政區統計為 `index.html` 的 `var LVR=`。三者都由 `scripts/build_assets.py` 從內政部不動產成交案件實際資訊（政府資料開放授權條款第 1 版）最新兩季季度批次檔產生，篩選規則一致。季別、筆數與整理日期記在 `assets/meta.json`。
 
-- 買賣逐筆：六都、交易標的含「房地」且官方單價大於 0，共 91,727 筆。
-- 預售建案：以「建案名稱＋行政區」彙總，1,500 個建案、15,628 筆簽約、解約 90 筆。
-- 「特殊交易」依備註關鍵字判定；與頁面內 115S3 行政區統計（43,780 筆）相比差 21 筆（約 0.05%），集中在 9 個行政區。
+### 自動更新
 
-每季更新：下載新季度 zip 解壓後執行
+`.github/workflows/update-data.yml` 每月 2、12、22 日執行 `scripts/update_data.py`：
+
+1. 讀 `assets/meta.json` 的最新季，試下載下一季季度檔。
+2. 有新資料就重建資料檔與 LVR，並以 `scripts/roll_season.py` 更新頁面上的季別、資料期間與筆數，`scripts/build_pages.py` 更新資料來源頁。
+3. 開一個 PR 給站長審核，合併後網站才會更新。
+
+手動重建（官方更正資料時）：在 GitHub Actions 頁面手動執行並勾選 force，或本機執行
 
 ```bash
-python3 scripts/build_assets.py <季度資料夾> assets
+python3 scripts/update_data.py --force
 ```
 
 本工具僅供試算參考，不構成投資建議。
+
+## 網站子頁面
+
+專欄、使用手冊、法律聲明、資料來源頁，以及 `sitemap.xml`、`robots.txt`、`CNAME`，都由 `scripts/build_pages.py` 產生。修改內容請改這支程式，再執行：
+
+```bash
+python3 scripts/build_pages.py .
+```
+
+網址：https://housing.kimrich.com/ （GitHub Pages 自訂網域）

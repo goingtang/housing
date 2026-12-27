@@ -1,0 +1,19 @@
+name: 測試內政部網站連線（暫時）
+on:
+  push:
+    branches: [claude/moi-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python3 -I scripts/update_moi_stats.py --probe > out.txt 2>&1; c=$?; cat out.txt
+          while read -r l; do echo "::notice::$l"; done < <(tail -5 out.txt); exit $c
+        shell: bash {0}
